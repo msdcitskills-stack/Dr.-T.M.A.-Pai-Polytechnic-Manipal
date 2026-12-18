@@ -784,3 +784,131 @@ body.reveal-ready .reveal-item.is-visible { opacity: 1; transform: translateY(0)
 @media (prefers-reduced-motion: reduce) {
   body.reveal-ready .reveal-item { opacity: 1; transform: none; transition: none; }
 }
+
+.campus-life-section { background: #f5f2e9; }
+.campus-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.campus-highlight { position: relative; display: block; min-height: 300px; aspect-ratio: 1.12; overflow: hidden; color: white; background: #173c32; box-shadow: 0 8px 24px rgba(32,45,34,.08); transition: transform .3s ease, box-shadow .3s ease; }
+.campus-highlight:after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(10,28,21,.78)); content: ""; }
+.campus-highlight img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.campus-highlight:hover { transform: translateY(-6px); box-shadow: 0 20px 38px rgba(32,45,34,.17); }
+.campus-highlight:hover img { filter: saturate(1); transform: scale(1.055); }
+.highlight-copy { position: absolute; right: 68px; bottom: 23px; left: 23px; z-index: 1; display: flex; flex-direction: column; gap: 7px; }
+.highlight-copy small { color: #e8c8a9; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.highlight-copy strong { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 27px); font-weight: 500; line-height: 1.2; }
+.highlight-arrow { position: absolute; right: 20px; bottom: 22px; z-index: 1; display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(255,255,255,.62); border-radius: 50%; color: white; font-size: 15px; transition: color .25s ease, background .25s ease, transform .25s ease; }
+.campus-highlight:hover .highlight-arrow { transform: rotate(45deg); color: var(--forest); background: white; }
+.facility-photo { cursor: default; }
+.facility-photo img { transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.facility-card#library .facility-photo img { object-position: center 12%; }
+
+@media (max-width: 900px) {
+  .campus-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .campus-highlights { grid-template-columns: 1fr; gap: 14px; }
+  .campus-highlight { min-height: 260px; aspect-ratio: 1.25; }
+  .highlight-copy { bottom: 19px; left: 18px; }
+  .highlight-arrow { right: 16px; bottom: 17px; width: 35px; height: 35px; }
+}
+
+/* Keep supporting text comfortable to read across every page. */
+body { font-size: 16px; }
+.topbar { font-size: 12px; }
+.brand-approvals { font-size: 11px; }
+.brand-approvals b { font-size: 12px; }
+.nav-link { font-size: 12px; }
+.dropdown a { font-size: 13px; }
+.eyebrow { font-size: 11px; }
+.hero-copy .eyebrow { font-size: 11px; }
+.hero-lede,
+.intro-copy,
+.story-copy > p:not(.eyebrow),
+.values-grid div > p:last-child,
+.founder-copy > p:not(.eyebrow),
+.leader-inner > p:not(.eyebrow),
+.help-grid > div:last-child > p,
+.department-note > p:not(.eyebrow),
+.facility-card > div > p:last-child,
+.news-item > div:last-child > p:not(.eyebrow),
+.contact-card > p:not(.eyebrow),
+.contact-details p,
+.disclosure-intro > p:not(.eyebrow) {
+  color: #59665b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.hero-lede { color: rgba(255,255,255,.82); font-size: 17px; }
+.hero-note b { font-size: 12px; }
+.hero-note small { font-size: 11px; }
+.photo-caption { font-size: 12px; }
+.photo-caption b { font-size: 13px; }
+.trust-inner > div span { font-size: 12px; }
+.card-kicker { font-size: 10px; }
+.course-info p:last-child,
+.notice-row p { color: #59665b; font-size: 13px; }
+.text-link,
+.button { font-size: 12px; }
+.notice-type { font-size: 10px; }
+.admission-kicker,
+.admission-heading span,
+.admission-bottom { font-size: 11px; }
+.admission-list a span { font-size: 12px; }
+.department-index { font-size: 11px; }
+.facility-photo > span { font-size: 11px; }
+.news-date small,
+.contact-details > div > span,
+.contact-details a,
+.disclosure-list a span:first-child { font-size: 11px; }
+.footer-about > p,
+.footer-main > div:not(:first-child) > a:not(.footer-map),
+.footer-main p,
+.footer-map { font-size: 12px; }
+.footer-main h3 { font-size: 10px; }
+.footer-bottom .container { font-size: 10px; }
+.highlight-copy small { font-size: 10px; }
+.button { border-radius: 4px; }
+.course-card,
+.campus-highlight,
+.contact-card,
+.admission-banner { border-radius: 5px; }
+.course-card:focus-within,
+.campus-highlight:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+@media (max-width: 1050px) {
+  .nav-link { font-size: 11px; }
+}
+@media (max-width: 900px) {
+  .nav-link { font-size: 14px; }
+}
+@media (max-width: 620px) {
+  .topbar-inner > span { font-size: 10px; }
+  .topbar-links a { font-size: 10px; }
+  .brand-text small { font-size: 9px; }
+  .hero-lede { font-size: 16px; }
+  .hero-note small { font-size: 11px; }
+  .trust-inner > div span { font-size: 11px; }
+  .section-heading > .text-link { font-size: 11px; }
+  .story-copy > p:not(.eyebrow),
+  .intro-copy,
+  .values-grid div > p:last-child,
+  .founder-copy > p:not(.eyebrow),
+  .leader-inner > p:not(.eyebrow),
+  .help-grid > div:last-child > p,
+  .department-note > p:not(.eyebrow),
+  .facility-card > div > p:last-child,
+  .news-item > div:last-child > p:not(.eyebrow),
+  .contact-card > p:not(.eyebrow),
+  .contact-details p,
+  .disclosure-intro > p:not(.eyebrow),
+  .course-info p:last-child,
+  .notice-row p { font-size: 14px; }
+  .admission-kicker,
+  .admission-heading span,
+  .admission-bottom { font-size: 10px; }
+  .admission-list a { font-size: 13px; }
+  .footer-about > p,
+  .footer-main > div:not(:first-child) > a:not(.footer-map),
+  .footer-main p,
+  .footer-map { font-size: 12px; }
+  .footer-bottom .container { font-size: 10px; }
+}
